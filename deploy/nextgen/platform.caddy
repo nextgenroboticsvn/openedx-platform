@@ -1,0 +1,37 @@
+(openedx) {
+	bind {$NEXTGEN_CADDY_BIND}
+	encode gzip
+
+	handle_path /static/* {
+		root * /srv/static
+		file_server {
+			hide staticfiles.json webpack-stats.json *.map
+		}
+	}
+	handle {
+		reverse_proxy {args[0]}
+	}
+}
+
+{$NEXTGEN_LMS_ADDRESS} {
+	import openedx 127.0.0.1:{$NEXTGEN_LMS_PORT:-8000}
+}
+
+{$NEXTGEN_CMS_ADDRESS} {
+	handle_path /studio-search/* {
+		@query {
+			method POST OPTIONS
+			path_regexp studioSearch ^/(multi-search|indexes/[A-Za-z0-9_-]+/search)$
+		}
+		handle @query {
+			reverse_proxy 127.0.0.1:{$NEXTGEN_MEILI_PORT:-7700} {
+				header_up -Cookie
+			}
+		}
+		handle {
+			respond 404
+		}
+	}
+
+	import openedx 127.0.0.1:{$NEXTGEN_CMS_PORT:-8001}
+}

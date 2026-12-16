@@ -1,0 +1,17 @@
+services:
+  frontend:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    environment:
+      NEXTGEN_WEB_ADDRESS: ${NEXTGEN_WEB_ADDRESS:?Set the frontend address}
+    ports:
+      - "${NEXTGEN_WEB_BIND:-127.0.0.1}:${NEXTGEN_HTTP_PORT:-80}:80"
+      - "${NEXTGEN_WEB_BIND:-127.0.0.1}:${NEXTGEN_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${NEXTGEN_SITE_DIST:?Set the learner site dist directory}:/srv/site:ro
+      - ${NEXTGEN_AUTHORING_DIST:?Set the Authoring dist directory}:/srv/authoring:ro
+      - caddy_data:/data
+
+volumes:
+  caddy_data:

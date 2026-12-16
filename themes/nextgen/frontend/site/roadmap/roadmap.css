@@ -1,0 +1,395 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Adapted from the NextGen lesson cards and JourneyCard in ngr-ui.css. */
+.ngr-roadmap {
+  color: var(--ngr-text, #4a5a7a);
+  font-family: var(--ngr-font, 'Quicksand', 'Montserrat', system-ui, sans-serif);
+}
+
+.ngr-roadmap h2,
+.ngr-roadmap h3 {
+  font-family: var(--ngr-display, 'Montserrat', 'Quicksand', system-ui, sans-serif);
+}
+
+.ngr-roadmap ol,
+.ngr-roadmap ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ngr-roadmap a {
+  text-decoration: none !important;
+}
+
+.ngr-roadmap__section + .ngr-roadmap__section {
+  margin-top: 24px;
+}
+
+/* shared (donor 137-151) */
+.ngr-roadmap .ngr-h2 {
+  color: var(--ngr-navy, #08245e);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.ngr-roadmap .ngr-h3 {
+  color: var(--ngr-navy, #08245e);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.ngr-roadmap .ngr-section-head {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.ngr-roadmap .ngr-blue {
+  color: var(--ngr-bright, #1e6fe8);
+  display: inline-flex;
+}
+
+.ngr-roadmap .ngr-grey {
+  color: #7d8ba6 !important;
+}
+
+.ngr-roadmap .ngr-pill {
+  background: #dce8ff;
+  border-radius: 999px;
+  color: var(--ngr-bright, #1e6fe8);
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+}
+
+.ngr-roadmap .ngr-badge-done {
+  background: #e3f6e8;
+  border-radius: 999px;
+  color: #1f8f3a;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+}
+
+.ngr-roadmap .ngr-badge-sm {
+  font-size: 11px;
+  padding: 2px 8px;
+}
+
+/* next lessons grid (donor 223-244) */
+.ngr-roadmap .ngr-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1399px) {
+  .ngr-roadmap .ngr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .ngr-roadmap .ngr-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ngr-roadmap .ngr-lesson {
+  background: #fff;
+  border: 1px solid var(--ngr-line, #dce8ff);
+  border-radius: 20px;
+  box-shadow: 0 8px 22px rgb(16 58 140 / 7%);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.ngr-roadmap a.ngr-lesson:hover {
+  box-shadow: 0 14px 30px rgb(16 58 140 / 14%);
+  transform: translateY(-2px);
+}
+
+.ngr-roadmap .ngr-lesson--upcoming {
+  background: rgb(255 255 255 / 70%);
+  border-color: #c9d8f5;
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.ngr-roadmap .ngr-lesson__media {
+  aspect-ratio: 16 / 9;
+  background: #eaf1ff;
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+
+.ngr-roadmap .ngr-lesson__media img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s;
+  width: 100%;
+}
+
+.ngr-roadmap a.ngr-lesson:hover .ngr-lesson__media img {
+  transform: scale(1.04);
+}
+
+.ngr-roadmap .ngr-lesson__media--soon {
+  background: linear-gradient(135deg, #f2f6ff, #dce8ff);
+  display: grid;
+  place-items: center;
+}
+
+.ngr-roadmap .ngr-lesson__big {
+  color: #a9c3f5;
+  font: 800 48px var(--ngr-display, 'Montserrat', 'Quicksand', system-ui, sans-serif);
+}
+
+.ngr-roadmap .ngr-lesson__num {
+  background: rgb(255 255 255 / 95%);
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+  color: var(--ngr-blue, #0b4fd1);
+  font-size: 12px;
+  font-weight: 800;
+  left: 10px;
+  padding: 4px 10px;
+  position: absolute;
+  top: 10px;
+}
+
+.ngr-roadmap .ngr-lesson__num--soon {
+  align-items: center;
+  color: #7d8ba6;
+  display: inline-flex;
+  font-weight: 700;
+  gap: 4px;
+}
+
+.ngr-roadmap .ngr-lesson__dur {
+  background: rgb(8 36 94 / 85%);
+  border-radius: 999px;
+  bottom: 10px;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  gap: 4px;
+  padding: 4px 10px;
+  position: absolute;
+  right: 10px;
+}
+
+.ngr-roadmap .ngr-lesson__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.ngr-roadmap .ngr-lesson__title {
+  color: var(--ngr-navy, #08245e);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ngr-roadmap .ngr-lesson__meta {
+  align-items: center;
+  color: var(--ngr-muted, #6b7a99);
+  display: flex;
+  font-size: 13px;
+  font-weight: 400;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.ngr-journey {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  isolation: isolate;
+}
+
+.ngr-jcard {
+  inline-size: 62%;
+  position: relative;
+}
+
+.ngr-jcard:nth-child(even) {
+  margin-inline-start: auto;
+}
+
+.ngr-jcard:not(:last-child)::after {
+  block-size: calc(50% + 52px);
+  border-block-start: 3px dashed #9cc0f7;
+  border-inline-end: 3px dashed #9cc0f7;
+  border-start-end-radius: 3.75rem;
+  content: '';
+  inline-size: 42%;
+  inset-block-start: 50%;
+  inset-inline-start: 96%;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.ngr-jcard:nth-child(even)::after {
+  inset-inline-end: 96%;
+  inset-inline-start: auto;
+  transform: scaleX(-1);
+}
+
+.ngr-jcard__box {
+  background: var(--ngr-surface);
+  border: 1px solid var(--ngr-line);
+  border-radius: 26px;
+  box-shadow: var(--ngr-shadow);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.ngr-jcard__title {
+  color: var(--ngr-navy);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ngr-jcard__foot {
+  align-items: center;
+  border-block-start: 1px dashed var(--ngr-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .625rem;
+  margin-block-start: 1rem;
+  padding-block-start: .875rem;
+}
+
+.ngr-jcard__toggle {
+  align-items: center;
+  background: var(--ngr-blue);
+  border: 0;
+  border-radius: 999px;
+  color: var(--ngr-surface);
+  cursor: pointer;
+  display: inline-flex;
+  font: 700 .875rem var(--ngr-font);
+  gap: .5rem;
+  margin-inline-start: auto;
+  min-block-size: 44px;
+  padding: .5rem 1rem;
+}
+
+.ngr-jcard__toggle:hover {
+  background: var(--ngr-navy);
+}
+
+.ngr-jcard__toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.ngr-roadmap .ngr-link {
+  align-items: center;
+  color: var(--ngr-blue);
+  display: inline-flex;
+  font-weight: 700;
+  min-block-size: 24px;
+}
+
+#ngr-roadmap-content {
+  scroll-margin-block-start: 8rem;
+}
+
+.ngr-roadmap :is(.ngr-module__state, .ngr-jcard__status) {
+  align-items: center;
+  color: var(--ngr-muted);
+  display: inline-flex;
+  font-size: .8125rem;
+  font-weight: 700;
+  gap: .375rem;
+}
+
+@container (max-width: 56rem) {
+  .ngr-jcard {
+    inline-size: 100%;
+  }
+
+  .ngr-jcard::after {
+    display: none;
+  }
+}
+
+.ngr-roadmap .ngr-module__lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px !important;
+}
+
+.ngr-roadmap .ngr-row {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #e6eeff;
+  border-radius: 14px;
+  display: flex;
+  gap: 12px;
+  padding: 14px 18px;
+  flex-wrap: wrap;
+}
+
+.ngr-roadmap .ngr-row:hover {
+  background: #f7faff;
+  border-color: #cfe0ff;
+}
+
+.ngr-roadmap .ngr-row--locked {
+  background: #f8fafd;
+  border-style: dashed;
+}
+
+.ngr-roadmap .ngr-row__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ngr-roadmap .ngr-row__title {
+  color: var(--ngr-navy, #08245e);
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.ngr-roadmap .ngr-row__desc {
+  color: var(--ngr-muted, #6b7a99);
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ngr-roadmap *,
+  .ngr-roadmap *::before,
+  .ngr-roadmap *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

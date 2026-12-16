@@ -1,0 +1,51 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+:is(.account-app, .profile-app, .discussions-app, main:has(.home-banner, .course-about-intro, > .pt-5\.5.mb-6)) {
+  color: var(--ngr-text);
+  font-family: var(--ngr-font);
+
+  & :is(h1, h2, h3) {
+    font-family: var(--ngr-display);
+    overflow-wrap: anywhere;
+  }
+
+  & .pgn__card {
+    border: 1px solid var(--ngr-line);
+    border-radius: var(--ngr-card-radius);
+    box-shadow: var(--ngr-shadow);
+  }
+
+  & :is(.btn-primary, .btn-brand) {
+    background-color: var(--ngr-blue);
+    border-color: var(--ngr-blue);
+    color: var(--ngr-surface);
+    min-block-size: 44px;
+  }
+
+  & :is(.btn-primary, .btn-brand):hover:not(:disabled) {
+    background-color: var(--ngr-navy);
+    border-color: var(--ngr-navy);
+  }
+
+  & :is(button, a, input, select, textarea):focus-visible {
+    outline: 2px solid var(--ngr-blue);
+    outline-offset: 2px;
+  }
+}
+
+:is(.account-app, .profile-app, main:has(.home-banner, .course-about-intro, > .pt-5\.5.mb-6)) {
+  background-color: var(--ngr-bg);
+}
+
+:is(.account-app, .profile-app, .discussions-app) .form-control {
+  border-radius: .625rem;
+}
+
+.profile-app .profile-page-bg-banner {
+  background: var(--ngr-navy) !important;
+}
+
+main .home-banner {
+  background: var(--ngr-bg);
+  color: var(--ngr-navy);
+}

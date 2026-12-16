@@ -1,0 +1,45 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+body:has(.studio-home-tabs) {
+  background-color: var(--ngr-bg);
+}
+
+.studio-home-sub-header {
+  background-color: var(--ngr-surface);
+  border: 1px solid var(--ngr-line);
+  border-radius: var(--ngr-card-radius);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+body:has(.studio-home-sub-header) .studio-home-tabs .nav-link.active {
+  background-color: var(--ngr-blue);
+  border-radius: 999px;
+  color: var(--ngr-surface);
+}
+
+.courses-tab-container .card-item {
+  background-color: var(--ngr-surface);
+  border: 1px solid var(--ngr-line);
+  border-radius: 1rem;
+  min-inline-size: 0;
+}
+
+.courses-tab-container .card-item-title {
+  color: var(--ngr-navy);
+  font-family: var(--ngr-display);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  section:has(> .studio-home-sub-header) > .row > :is(.col-9, .col-3) {
+    flex: 0 0 100%;
+    max-inline-size: 100%;
+  }
+
+  .courses-tab-container > .justify-content-between,
+  .courses-tab-container > .justify-content-between > .d-flex {
+    flex-wrap: wrap;
+    gap: .5rem;
+    min-inline-size: 0;
+  }
+}

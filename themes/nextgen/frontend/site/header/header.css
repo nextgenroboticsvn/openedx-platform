@@ -1,0 +1,317 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+/* Donor NextGen header and course tabs (nextgen-edx defdf7a, apps/ui/src/ngr-ui.css), adapted to the
+   frontend-base shell: the native header element keeps its surface and border from navigation.css, this
+   file adds the donor layout, nav pills and the course tab pills under the header. Tokens come from
+   ../brand/tokens.css, imported by withNextgen. */
+
+header.border-bottom {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.ngr-header {
+  box-shadow: 0 4px 18px rgba(16, 58, 140, 0.06);
+  font-family: var(--ngr-font);
+}
+
+.ngr-header__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ngr-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 3px;
+  max-inline-size: 100%;
+}
+
+.ngr-nav__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ngr-navy) !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background-color .15s;
+  flex: none;
+  position: relative;
+}
+
+.ngr-nav__item:hover {
+  background: #eef4ff;
+}
+
+.ngr-nav__item--active {
+  background: linear-gradient(135deg, var(--ngr-bright), var(--ngr-blue));
+  color: #fff !important;
+  box-shadow: 0 8px 18px rgba(11, 79, 209, 0.28);
+}
+
+.ngr-nav__item--active:hover {
+  background: linear-gradient(135deg, var(--ngr-bright), var(--ngr-blue));
+}
+
+.ngr-nav__item--soon {
+  color: #8b98b3 !important;
+  cursor: default;
+}
+
+.ngr-nav__item--soon:hover {
+  background: transparent;
+}
+
+.ngr-header__tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ngr-nav__item:focus-visible {
+  outline: 2px solid var(--ngr-blue);
+  outline-offset: 2px;
+}
+
+/* course tabs */
+.ngr-tabs {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 18px 24px 4px;
+  font-family: var(--ngr-font);
+}
+
+.ngr-tabs__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ngr-tab {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--ngr-line);
+  background: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ngr-navy) !important;
+  text-decoration: none !important;
+}
+
+.ngr-tab:hover {
+  background: #eef4ff;
+}
+
+.ngr-tab--active {
+  background: var(--ngr-navy);
+  border-color: var(--ngr-navy);
+  color: #fff !important;
+}
+
+.ngr-tab--active:hover {
+  background: var(--ngr-navy);
+}
+
+.ngr-tab:focus-visible {
+  outline: 2px solid var(--ngr-blue);
+  outline-offset: 2px;
+}
+
+.ngr-tabs:not(:has(.ngr-tab, .courseware-search-toggle)) {
+  display: none;
+}
+
+.ngr-tabs .courseware-search-toggle button {
+  background: var(--ngr-bg);
+  border-color: var(--ngr-line);
+  border-radius: 999px;
+  color: var(--ngr-navy);
+  min-block-size: 44px;
+  padding-inline: 1rem !important;
+}
+
+@media (max-width: 991px) {
+  .ngr-tabs {
+    padding: 14px 16px 4px;
+  }
+}
+
+@media (min-width: 992px) {
+  /* breadcrumb and course tabs share one line on wide screens */
+  .ngr-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 20px;
+    padding-top: 10px;
+    padding-bottom: 0;
+  }
+
+  .ngr-tabs__pills {
+    margin-top: 0;
+  }
+
+  .ngr-tab {
+    padding: 5px 14px;
+  }
+}
+
+/* responsive (donor): widgets keep one row, the menu reflows to a scrollable row below */
+@media (max-width: 1399px) {
+  .ngr-header__inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ngr-nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .ngr-header__tools {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 1199px) {
+  .ngr-nav__item {
+    padding: 8px 11px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 991px) {
+  .ngr-header__inner {
+    padding: 8px 16px;
+  }
+}
+
+@media (max-width: 575px) {
+  /* điện thoại: mục đang chọn có chữ, các mục khác chỉ còn biểu tượng */
+  .ngr-header__tools {
+    gap: 8px;
+  }
+
+  .ngr-nav {
+    gap: 2px;
+  }
+
+  .ngr-nav__item {
+    padding: 9px 12px;
+  }
+
+  .ngr-nav__item:not(.ngr-nav__item--active) {
+    padding: 9px 11px;
+  }
+
+  .ngr-nav__item:not(.ngr-nav__item--active) .ngr-nav__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1400px) {
+  .ngr-header__inner {
+    gap: 14px;
+  }
+
+  .ngr-nav {
+    gap: 2px;
+  }
+
+  .ngr-nav__item {
+    padding: 9px 12px;
+    gap: 6px;
+    font-size: 14.5px;
+  }
+
+  .ngr-header__tools {
+    gap: 8px;
+  }
+}
+
+/* motion (donor): the header drops in, the active item shimmers, icons answer the pointer */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ngr-drop {
+    from { opacity: 0; translate: 0 -100%; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes ngr-jiggle {
+    0%, 100% { rotate: 0deg; scale: 1; }
+    30% { rotate: -14deg; scale: 1.15; }
+    60% { rotate: 10deg; }
+    80% { rotate: -4deg; }
+  }
+
+  @keyframes ngr-flow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes ngr-sweep {
+    0%, 55% { translate: -120% 0; }
+    100% { translate: 120% 0; }
+  }
+
+  @keyframes ngr-bob {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -3px; }
+  }
+
+  .ngr-header {
+    animation: ngr-drop .5s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  .ngr-nav__item {
+    transition: background-color .15s, translate .2s ease;
+  }
+
+  .ngr-nav__item:not(.ngr-nav__item--soon):hover {
+    translate: 0 -2px;
+  }
+
+  .ngr-nav__item:not(.ngr-nav__item--soon):hover svg {
+    animation: ngr-jiggle .6s ease;
+  }
+
+  .ngr-nav__item--active {
+    overflow: hidden;
+    background-size: 200% 200% !important;
+    background-image: linear-gradient(120deg, var(--ngr-bright), var(--ngr-blue), #00a8e8, var(--ngr-bright)) !important;
+    animation: ngr-flow 5s ease-in-out infinite;
+  }
+
+  .ngr-nav__item--active::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%);
+    animation: ngr-sweep 3.5s ease-in-out infinite;
+  }
+
+  .ngr-nav__item--active svg {
+    animation: ngr-bob 2.4s ease-in-out infinite;
+  }
+}

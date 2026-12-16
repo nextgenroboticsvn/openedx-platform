@@ -1,0 +1,33 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+@import './home.css';
+@import './editor.css';
+@import './libraries.css';
+@import './settings.css';
+
+:is(body:has(.studio-home-tabs), .course-unit, .editor-modal, .editor-page, .library-authoring-page, .library-authoring-page-embedded, #course-library-tabs, .lib-preview-xblock-changes-modal, .schedule-and-details) {
+  color: var(--ngr-text);
+  font-family: var(--ngr-font);
+
+  & .sub-header-title {
+    color: var(--ngr-navy);
+    font-family: var(--ngr-display);
+    overflow-wrap: anywhere;
+  }
+
+  & .btn-primary {
+    background-color: var(--ngr-blue);
+    border-color: var(--ngr-blue);
+    color: var(--ngr-surface);
+  }
+
+  & .btn-primary:hover:not(:disabled) {
+    background-color: var(--ngr-navy);
+    border-color: var(--ngr-navy);
+  }
+
+  & :is(button, a, input, select, textarea):focus-visible {
+    outline: 2px solid var(--ngr-blue);
+    outline-offset: 2px;
+  }
+}

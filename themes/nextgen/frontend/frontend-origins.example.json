@@ -1,0 +1,6 @@
+{
+  "lms": "http://local.openedx.io:8000",
+  "cms": "http://studio.local.openedx.io:8001",
+  "site": "http://apps.local.openedx.io:18080",
+  "authoring": "http://apps.local.openedx.io:18080"
+}

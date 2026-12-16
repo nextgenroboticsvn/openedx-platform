@@ -1,0 +1,76 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+body:has(:is(.ngr-unit-view, .ngr-progress-view)) {
+  background-color: var(--ngr-bg);
+}
+
+:is(.ngr-unit-view, .ngr-progress-view) {
+  color: var(--ngr-text);
+  font-family: var(--ngr-font);
+  min-inline-size: 0;
+}
+
+.ngr-progress-view {
+  margin-inline: auto;
+  inline-size: 100%;
+  max-width: 1440px;
+  padding: clamp(.75rem, 3vw, 2rem);
+}
+
+main:has(.ngr-progress-view .raised-card) {
+  min-inline-size: 0;
+}
+
+.ngr-progress-view :is(.table-responsive, .pgn__data-table) {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+@media (max-width: 575px) {
+  .ngr-progress-view .raised-card {
+    padding-inline: .75rem !important;
+  }
+
+  .ngr-progress-view :is(th, td) {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
+:is(.ngr-unit-view, .ngr-progress-view) :is(h1, h2, h3) {
+  color: var(--ngr-navy);
+  font-family: var(--ngr-display);
+  overflow-wrap: anywhere;
+}
+
+.ngr-unit-view .sequence {
+  min-inline-size: 0;
+}
+
+.ngr-unit-view :is(.unit-iframe-wrapper, .sequence-navigation),
+.ngr-progress-view .pgn__card {
+  background-color: var(--ngr-surface);
+  border: 1px solid var(--ngr-line);
+  border-radius: 1rem;
+}
+
+.ngr-unit-view .unit-navigation {
+  gap: .5rem;
+}
+
+.ngr-unit-view .unit-navigation .btn {
+  border-color: var(--ngr-blue);
+  border-radius: 999px;
+  color: var(--ngr-blue);
+  min-block-size: 44px;
+}
+
+.ngr-unit-view .unit-navigation .btn:hover:not(:disabled) {
+  background-color: var(--ngr-blue);
+  color: var(--ngr-surface);
+}
+
+:is(.ngr-unit-view, .ngr-progress-view) :is(button, a):focus-visible {
+  outline: 2px solid var(--ngr-blue);
+  outline-offset: 2px;
+}

@@ -1,0 +1,72 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+body:has(#learnerdashboardroot) {
+  background: var(--ngr-bg);
+}
+
+#learnerdashboardroot {
+  color: var(--ngr-text);
+  font-family: var(--ngr-font);
+}
+
+#learnerdashboardroot :is(.dashboard-title, .course-card-title, .dashboard-section-heading h3) {
+  color: var(--ngr-navy);
+  font-family: var(--ngr-display);
+  overflow-wrap: anywhere;
+}
+
+#learnerdashboardroot .course-list-heading-container {
+  background-color: var(--ngr-bg);
+}
+
+#learnerdashboardroot .course-card > .pgn__card {
+  background: var(--ngr-surface);
+  border: 1px solid var(--ngr-line);
+  border-radius: var(--ngr-card-radius);
+  box-shadow: var(--ngr-shadow);
+}
+
+#learnerdashboardroot .pgn__card-image-cap {
+  background: var(--ngr-bg);
+  object-fit: cover;
+}
+
+#learnerdashboardroot :is(.btn-primary, .btn-brand) {
+  background-color: var(--ngr-blue);
+  border-color: var(--ngr-blue);
+  border-radius: 999px;
+  color: var(--ngr-surface);
+  min-block-size: 44px;
+  white-space: normal;
+}
+
+#learnerdashboardroot :is(.btn-primary, .btn-brand):hover:not(:disabled) {
+  background-color: var(--ngr-navy);
+  border-color: var(--ngr-navy);
+}
+
+#learnerdashboardroot :is(button, a):focus-visible {
+  outline: 2px solid var(--ngr-blue);
+  outline-offset: 2px;
+}
+
+.ngr-dashboard-progress {
+  color: var(--ngr-navy);
+  display: grid;
+  gap: .5rem;
+  padding: .5rem 1.25rem 1rem;
+}
+
+.ngr-dashboard-progress progress {
+  accent-color: var(--ngr-blue);
+  inline-size: 100%;
+}
+
+.ngr-dashboard-progress p {
+  margin: 0;
+}
+
+.ngr-dashboard-progress a {
+  justify-self: start;
+  min-block-size: 24px;
+}

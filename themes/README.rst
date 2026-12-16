@@ -63,6 +63,9 @@ There are two example themes provided within edx-platform's themes directory:
 * red-theme: switches Open edX's primary color to red instead of blue
 * dark-theme: uses a dark background and light foreground colors
 
+The `NextGen theme <nextgen/README.md>`_ also contains the frontend extensions for
+Learning, the learner portal, and Studio Authoring.
+
 For more details, see `Changing Themes for an Open edX Site`_.
 
 .. _Changing Themes for an Open edX Site: https://docs.openedx.org/en/latest/site_ops/install_configure_run_guide/configuration/changing_appearance/index.html

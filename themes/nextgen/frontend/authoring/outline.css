@@ -1,0 +1,72 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+body:has(.course-outline-container) {
+  background: var(--ngr-bg);
+}
+
+.course-outline-container {
+  color: var(--ngr-text);
+  font-family: var(--ngr-font);
+  margin-inline: auto;
+  max-width: 1440px;
+}
+
+.course-outline-container .sub-header-title,
+.course-outline-container :is(.section-card-title, .subsection-card-title, .unit-card-title) {
+  color: var(--ngr-navy);
+  font-family: var(--ngr-display);
+  overflow-wrap: anywhere;
+}
+
+.course-outline-container .sub-header-title-subtitle {
+  color: var(--ngr-muted);
+}
+
+.course-outline-container :is(.section-card, .subsection-card, .unit-card) {
+  border-color: var(--ngr-line);
+  border-radius: 1rem;
+  min-inline-size: 0;
+}
+
+.course-outline-container .section-card {
+  border-radius: var(--ngr-card-radius);
+  box-shadow: var(--ngr-shadow);
+}
+
+.course-outline-container .btn-primary {
+  background-color: var(--ngr-blue);
+  border-color: var(--ngr-blue);
+  color: var(--ngr-surface);
+}
+
+.course-outline-container .btn-primary:hover:not(:disabled) {
+  background-color: var(--ngr-navy);
+  border-color: var(--ngr-navy);
+}
+
+.course-outline-container .btn-outline-primary {
+  border-color: var(--ngr-blue);
+  color: var(--ngr-blue);
+}
+
+.course-outline-container .btn-outline-primary:hover:not(:disabled) {
+  background-color: var(--ngr-blue);
+  color: var(--ngr-surface);
+}
+
+.course-outline-container :is(.btn, a):focus-visible {
+  outline: 2px solid var(--ngr-blue);
+  outline-offset: 2px;
+}
+
+@media (max-width: 575px) {
+  .course-outline-container .section-card .section-card__content,
+  .course-outline-container .subsection-card .subsection-card__content {
+    margin-left: 0;
+  }
+
+  .course-outline-container :is(.section-card, .subsection-card) .pgn__hstack {
+    flex-wrap: wrap;
+    min-inline-size: 0;
+  }
+}

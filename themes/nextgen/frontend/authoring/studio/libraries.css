@@ -1,0 +1,51 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+:is(.library-authoring-page, .library-authoring-page-embedded) {
+  background-color: var(--ngr-bg);
+}
+
+:is(.library-authoring-page, .library-authoring-page-embedded, #course-library-tabs) :is(.library-item-card, .pgn__card) {
+  background-color: var(--ngr-surface);
+  border: 1px solid var(--ngr-line);
+  border-radius: 1rem;
+}
+
+:is(.library-authoring-page, .library-authoring-page-embedded) .library-item-header {
+  color: var(--ngr-navy);
+  font-family: var(--ngr-display);
+  overflow-wrap: anywhere;
+}
+
+.lib-preview-xblock-changes-modal .preview-title {
+  color: var(--ngr-navy);
+  font-family: var(--ngr-display);
+}
+
+@media (max-width: 991px) {
+  .library-authoring-page.container-fluid {
+    min-inline-size: 0;
+  }
+
+  .library-authoring-page .library-cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .library-authoring-page :is(.library-item-card, .library-item-card .pgn__card) {
+    min-inline-size: 0;
+  }
+
+  .d-flex:has(> .library-authoring-sidebar) {
+    flex-direction: column;
+  }
+
+  .d-flex:has(> .library-authoring-sidebar) > .flex-grow-1 {
+    min-inline-size: 0;
+  }
+
+  body:has(.library-authoring-page) .library-authoring-sidebar {
+    flex: 0 1 auto;
+    inline-size: 100%;
+    height: auto;
+    position: static;
+  }
+}
