@@ -1,0 +1,15 @@
+services:
+  frontend:
+    network_mode: host
+    ports: !reset []
+    environment:
+      NEXTGEN_CADDY_BIND: ${NEXTGEN_WEB_BIND:-127.0.0.1}
+      NEXTGEN_LMS_ADDRESS: ${NEXTGEN_LMS_ADDRESS:?Set the HTTPS LMS site address}
+      NEXTGEN_CMS_ADDRESS: ${NEXTGEN_CMS_ADDRESS:?Set the HTTPS Studio site address}
+      NEXTGEN_AUTHORING_ORIGIN: ${NEXTGEN_AUTHORING_ORIGIN:?Set the Authoring origin including scheme}
+      NEXTGEN_LMS_PORT: ${NEXTGEN_LMS_PORT:-8000}
+      NEXTGEN_CMS_PORT: ${NEXTGEN_CMS_PORT:-8001}
+      NEXTGEN_MEILI_PORT: ${NEXTGEN_MEILI_PORT:-7700}
+    volumes:
+      - ./platform.caddy:/etc/caddy/sites/platform.caddy:ro
+      - ${NEXTGEN_STATIC_ROOT:?Set the collected static assets directory}:/srv/static:ro

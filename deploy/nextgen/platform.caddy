@@ -1,0 +1,53 @@
+(openedx) {
+	bind {$NEXTGEN_CADDY_BIND}
+	encode gzip
+
+	handle_path /static/* {
+		root * /srv/static
+		file_server {
+			hide staticfiles.json webpack-stats.json *.map
+		}
+	}
+	handle {
+		reverse_proxy {args[0]}
+	}
+}
+
+{$NEXTGEN_LMS_ADDRESS} {
+	import openedx 127.0.0.1:{$NEXTGEN_LMS_PORT:8000}
+}
+
+{$NEXTGEN_CMS_ADDRESS} {
+	handle_path /studio-search/* {
+		@query {
+			path_regexp studioSearch ^/(multi-search|indexes/[A-Za-z0-9_-]+/(search|facet-search))$
+		}
+		handle @query {
+			@authoring header Origin {$NEXTGEN_AUTHORING_ORIGIN}
+			@preflight {
+				method OPTIONS
+				header Origin {$NEXTGEN_AUTHORING_ORIGIN}
+			}
+			@post method POST
+			route {
+				header +Vary Origin
+				header @authoring Access-Control-Allow-Origin {$NEXTGEN_AUTHORING_ORIGIN}
+				header @preflight {
+					Access-Control-Allow-Methods POST
+					Access-Control-Allow-Headers "Authorization, Content-Type, X-Meilisearch-Client"
+				}
+				respond @preflight 204
+			reverse_proxy @post 127.0.0.1:{$NEXTGEN_MEILI_PORT:7700} {
+					header_up -Cookie
+					header_down -Access-Control-Allow-Origin
+				}
+				respond 404
+			}
+		}
+		handle {
+			respond 404
+		}
+	}
+
+	import openedx 127.0.0.1:{$NEXTGEN_CMS_PORT:8001}
+}

@@ -1,0 +1,65 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+.course-unit.container-fluid {
+  min-width: 0;
+}
+
+.course-unit :is(.unit-header-title, .sub-header-title),
+.editor-modal .pgn__modal-title {
+  color: var(--ngr-navy);
+  font-family: var(--ngr-display);
+  overflow-wrap: anywhere;
+}
+
+.course-unit :is(.course-unit-publish-controls, .course-unit-sidebar, .xblock-container-iframe) {
+  background-color: var(--ngr-surface);
+  border-color: var(--ngr-line);
+  border-radius: 1rem;
+}
+
+.course-unit .unit-header-status-bar .draft-badge {
+  background-color: #fff0d9;
+  color: #784506;
+}
+
+.course-unit :is(.sequence-navigation-prev-btn, .sequence-navigation-next-btn),
+.editor-modal .pgn__modal-footer button {
+  min-block-size: 44px;
+}
+
+@media (max-width: 899px) {
+  .course-unit :is(.sub-header-actions, .header-navigations) {
+    flex-wrap: wrap;
+    min-inline-size: 0;
+  }
+
+  .course-unit .sub-header .sub-header-actions {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    margin-inline-start: 0 !important;
+  }
+
+  .course-unit .header-navigations {
+    flex-shrink: 1 !important;
+    inline-size: 100%;
+  }
+
+  .course-unit .header-navigations > .pgn__hstack {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .course-unit .header-navigations .btn-group {
+    flex-wrap: wrap;
+    max-inline-size: 100%;
+  }
+
+  .course-unit .course-unit-publish-controls .pgn__hstack,
+  .course-unit .unit-header-status-bar > .pgn__hstack {
+    flex-wrap: wrap;
+  }
+
+  .course-unit .xblock-container-iframe {
+    max-inline-size: 100%;
+  }
+}

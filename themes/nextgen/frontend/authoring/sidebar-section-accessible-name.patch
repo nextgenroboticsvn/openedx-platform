@@ -1,0 +1,11 @@
+diff --git a/src/generic/sidebar/SidebarSection.tsx b/src/generic/sidebar/SidebarSection.tsx
+--- a/src/generic/sidebar/SidebarSection.tsx
++++ b/src/generic/sidebar/SidebarSection.tsx
+@@ -59,6 +59,7 @@ export const SidebarSection = ({
+         <Dropdown className="ml-auto">
+           <Dropdown.Toggle
+             as={IconButton}
++            aria-label={title || actions[0]?.label}
+             src={MoreVert}
+             iconAs={Icon}
+             size="sm"

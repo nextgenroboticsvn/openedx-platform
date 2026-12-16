@@ -1,0 +1,28 @@
+x-platform: &platform
+  image: ${NEXTGEN_PLATFORM_IMAGE:?Set the built Open edX platform image}
+  network_mode: host
+  restart: unless-stopped
+  volumes:
+    - ${NEXTGEN_PLATFORM_CONFIG:?Set the directory containing lms.yml and cms.yml}:/run/nextgen:ro
+    - platform_data:/var/lib/openedx
+
+x-settings: &settings
+  LMS_CFG: /run/nextgen/lms.yml
+  CMS_CFG: /run/nextgen/cms.yml
+
+services:
+  lms:
+    <<: *platform
+    environment:
+      <<: *settings
+      NEXTGEN_OPENEDX_SERVICE: lms
+    command: [gunicorn, --bind, "127.0.0.1:${NEXTGEN_LMS_PORT:-8000}", --worker-tmp-dir, /dev/shm, lms.wsgi:application]
+  cms:
+    <<: *platform
+    environment:
+      <<: *settings
+      NEXTGEN_OPENEDX_SERVICE: cms
+    command: [gunicorn, --bind, "127.0.0.1:${NEXTGEN_CMS_PORT:-8001}", --worker-tmp-dir, /dev/shm, cms.wsgi:application]
+
+volumes:
+  platform_data:

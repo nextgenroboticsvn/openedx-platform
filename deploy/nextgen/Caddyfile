@@ -1,0 +1,28 @@
+(spa) {
+	@navigation {
+		header Accept *text/html*
+		not file {path}
+	}
+	rewrite @navigation /index.html
+	file_server {
+		hide report.html *.map
+	}
+}
+
+{$NEXTGEN_WEB_ADDRESS} {
+	bind {$NEXTGEN_CADDY_BIND:0.0.0.0}
+	encode gzip
+	redir /authoring /authoring/ 308
+
+	handle_path /authoring/* {
+		root * /srv/authoring
+		import spa
+	}
+
+	handle {
+		root * /srv/site
+		import spa
+	}
+}
+
+import /etc/caddy/sites/*.caddy

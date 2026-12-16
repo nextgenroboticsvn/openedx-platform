@@ -1,0 +1,21 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+@import './fonts/quicksand.css';
+@import './fonts/montserrat.css';
+
+:root {
+  --ngr-blue: #0b4fd1;
+  --ngr-bright: #1e6fe8;
+  --ngr-navy: #08245e;
+  --ngr-green: #1c7135;
+  --ngr-bg: #f2f6ff;
+  --ngr-muted: #536686;
+  --ngr-text: #4a5a7a;
+  --ngr-line: #dce8ff;
+  --ngr-surface: #fff;
+  --ngr-shadow: 0 14px 34px rgb(16 58 140 / 8%);
+  --ngr-card-radius: 24px;
+  --ngr-hero-radius: 28px;
+  --ngr-font: 'Quicksand Variable', 'Montserrat Variable', system-ui, sans-serif;
+  --ngr-display: 'Montserrat Variable', 'Quicksand Variable', system-ui, sans-serif;
+}

@@ -1,0 +1,46 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+.schedule-and-details .section-container {
+  background-color: var(--ngr-surface);
+  border: 1px solid var(--ngr-line);
+  border-radius: 1rem;
+  min-inline-size: 0;
+  padding: clamp(.75rem, 2vw, 1.5rem);
+}
+
+.schedule-and-details .section-header h2 {
+  color: var(--ngr-navy);
+  font-family: var(--ngr-display);
+  overflow-wrap: anywhere;
+}
+
+.schedule-and-details .form-control {
+  border-radius: .625rem;
+}
+
+.schedule-and-details .alert-toast button {
+  min-block-size: 44px;
+}
+
+.schedule-and-details :is(.embed-video-container, .image-preview) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.schedule-and-details .introduction-video iframe {
+  aspect-ratio: 16 / 9;
+  block-size: auto;
+  inline-size: 100%;
+}
+
+@media (max-width: 767px) {
+  .schedule-and-details .setting-items > .row > :is(.col-9, .col-3) {
+    flex: 0 0 100%;
+    max-inline-size: 100%;
+  }
+
+  .schedule-and-details .section-container .section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

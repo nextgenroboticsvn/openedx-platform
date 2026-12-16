@@ -1,0 +1,205 @@
+diff --git a/src/editors/containers/EditorContainer/hooks.ts b/src/editors/containers/EditorContainer/hooks.ts
+index f2feec3..8824583 100644
+--- a/src/editors/containers/EditorContainer/hooks.ts
++++ b/src/editors/containers/EditorContainer/hooks.ts
+@@ -50,13 +50,16 @@ const ignoreFailure = () => undefined;
+ 
+ /**
+  * The built-in save. `handleSave()` saves the block (or, while creating one, creates it, uploads the images picked
+- * meanwhile, and saves it), then navigates the way `navigateCallback` does. It returns as soon as the request is out.
++ * meanwhile, and saves it), then navigates the way `navigateCallback` does. It returns `null` when nothing was sent
++ * (a save is already in flight, there is no content, or validation failed), and otherwise the promise that settles
++ * when the request does: resolved once the content is persisted, rejected when the save failed.
+  *
+  * `validateEntry` only gates saving an existing block: creating a block does not run it.
+  *
+  * Creating a block happens once per editor. The new block's id is kept, so if the upload or the save after it fails,
+- * clicking Save again goes on with that block instead of creating another one. While that chain runs, `isCreating`
+- * is true and further clicks are ignored.
++ * clicking Save again goes on with that block instead of creating another one. While a save is in flight, `isSaving`
++ * is true and further clicks are ignored: the ref is set before the request goes out, so even a double click that
++ * lands both clicks before any re-render sends one request.
+  */
+ export const useBlockSave = ({
+   getContent,
+@@ -86,11 +89,11 @@ export const useBlockSave = ({
+   // The id of the block this editor created, once it has.
+   const createdBlockId = useRef<string | null>(null);
+   // The ref is the guard (a double click lands both clicks before any re-render); the state is what renders.
+-  const isCreatingRef = useRef(false);
+-  const [isCreating, setIsCreating] = useState(false);
+-  const setCreating = (creating: boolean) => {
+-    isCreatingRef.current = creating;
+-    setIsCreating(creating);
++  const isSavingRef = useRef(false);
++  const [isSaving, setIsSaving] = useState(false);
++  const setSaving = (saving: boolean) => {
++    isSavingRef.current = saving;
++    setIsSaving(saving);
+   };
+ 
+   const createAndSave = async (content: any) => {
+@@ -106,30 +109,33 @@ export const useBlockSave = ({
+     return saveBlock.mutateAsync({ content: savedContent, title: latestTitle.current, blockId });
+   };
+ 
++  /** Holds the editor pending until the save settles, and navigates the unit on success. */
++  const saveInFlight = (save: Promise<any>) => {
++    setSaving(true);
++    save.finally(() => setSaving(false)).then(returnToUnit, ignoreFailure);
++    return save;
++  };
++
+   const handleSave = () => {
+-    if (shouldCreateBlock && isCreatingRef.current) {
+-      return;
++    if (isSavingRef.current) {
++      return null;
+     }
+     const content = getContent();
+     if (!content) {
+-      return;
++      return null;
+     }
+     if (shouldCreateBlock) {
+-      setCreating(true);
+-      createAndSave(content)
+-        .finally(() => setCreating(false))
+-        .then(returnToUnit, ignoreFailure);
+-      return;
++      return saveInFlight(createAndSave(content));
+     }
+     if (validateEntry && !validateEntry()) {
+-      return;
++      return null;
+     }
+-    saveBlock.mutateAsync({ content, title: latestTitle.current }).then(returnToUnit, ignoreFailure);
++    return saveInFlight(saveBlock.mutateAsync({ content, title: latestTitle.current }));
+   };
+ 
+   return {
+     handleSave,
+-    isCreating,
++    isSaving,
+     // Uploading the images picked while creating the block is part of saving it.
+     saveFailed: saveBlock.isError || batchUploadAssets.isError,
+     clearSaveFailed: () => {
+diff --git a/src/editors/containers/EditorContainer/index.tsx b/src/editors/containers/EditorContainer/index.tsx
+index 0e9901d..b3eb6c2 100644
+--- a/src/editors/containers/EditorContainer/index.tsx
++++ b/src/editors/containers/EditorContainer/index.tsx
+@@ -113,7 +113,7 @@ const EditorContainer: React.FC<Props> = ({
+   const handleCancel = hooks.handleCancel({ onClose, returnFunction });
+   const {
+     handleSave,
+-    isCreating,
++    isSaving,
+     saveFailed,
+     clearSaveFailed,
+     createFailed,
+@@ -124,7 +124,7 @@ const EditorContainer: React.FC<Props> = ({
+     validateEntry,
+     returnFunction,
+   });
+-  const disableSave = !isInitialized || overrideSaving || isCreating;
++  const disableSave = !isInitialized || overrideSaving || isSaving;
+ 
+   const onSave = async () => {
+     // Safari, and Firefox on macOS, leave focus in a field when a button is
+@@ -137,8 +137,15 @@ const EditorContainer: React.FC<Props> = ({
+       flushSync(() => focused.blur());
+     }
+     if (!onSaveOverride) {
+-      setSaved(true);
+-      handleSave();
++      // The save is in flight until the request settles: `useBlockSave`
++      // ignores further saves (its ref lands before any re-render) and holds
++      // Save disabled meanwhile. The editor stays dirty until the save
++      // succeeds, so a failed one leaves it open for a retry, reporting
++      // through the mutation's state.
++      handleSave()?.then(
++        () => setSaved(true),
++        () => undefined,
++      );
+       return;
+     }
+     // One save at a time. A second request would race the first: one of them
+diff --git a/src/editors/containers/EditorContainer/onSave.test.tsx b/src/editors/containers/EditorContainer/onSave.test.tsx
+index b7e0be7..98a2387 100644
+--- a/src/editors/containers/EditorContainer/onSave.test.tsx
++++ b/src/editors/containers/EditorContainer/onSave.test.tsx
+@@ -32,7 +32,7 @@ jest.mock('./hooks', () => ({
+   }),
+   useBlockSave: jest.fn(() => ({
+     handleSave: builtInSave,
+-    isCreating: false,
++    isSaving: false,
+     saveFailed: false,
+     clearSaveFailed: jest.fn(),
+     createFailed: false,
+diff --git a/src/editors/containers/EditorContainer/save.test.tsx b/src/editors/containers/EditorContainer/save.test.tsx
+index 6c0e48b..4ffaee5 100644
+--- a/src/editors/containers/EditorContainer/save.test.tsx
++++ b/src/editors/containers/EditorContainer/save.test.tsx
+@@ -138,6 +138,61 @@ describe('EditorContainer built-in save', () => {
+     await waitFor(() => expect(screen.queryByText(/Content save failed/)).not.toBeInTheDocument());
+   });
+ 
++  // While the request is out, Save must not send another one: a duplicate
++  // could succeed and close the editor after a failure has re-enabled it.
++  it('disables Save and ignores further clicks while the save request is in flight', async () => {
++    let finishSave: (value: [number, object]) => void = () => {};
++    axiosMock.onPost(blockUrl).reply(() => new Promise((resolve) => {
++      finishSave = resolve;
++    }));
++    const afterSave = jest.fn();
++    renderContainer({ returnFunction: () => afterSave });
++    await waitForSaveEnabled();
++
++    const button = saveButton();
++    // A double click: both clicks land before React renders again.
++    act(() => {
++      button.click();
++      button.click();
++    });
++    expect(button).toBeDisabled();
++    await waitFor(() => expect(axiosMock.history.post).toHaveLength(1));
++
++    finishSave([200, { id: blockId }]);
++
++    await waitFor(() => expect(afterSave).toHaveBeenCalledTimes(1));
++    expect(axiosMock.history.post).toHaveLength(1);
++  });
++
++  // Nothing is persisted until the save succeeds: a failed save leaves the
++  // editor dirty for a retry, and only success disarms the leave-page warning.
++  it('stays dirty after a failed save, then succeeds and is clean on retry', async () => {
++    axiosMock.onPost(blockUrl).replyOnce(500);
++    axiosMock.onPost(blockUrl).reply(200, { id: blockId });
++    const afterSave = jest.fn();
++    renderContainer({ returnFunction: () => afterSave });
++    await waitForSaveEnabled();
++
++    fireEvent.click(saveButton());
++    expect(await screen.findByText(/Content save failed/)).toBeInTheDocument();
++    await waitFor(() => expect(saveButton()).toBeEnabled());
++
++    // The failed request persisted nothing, so leaving the page still warns.
++    let leaving = new Event('beforeunload', { cancelable: true });
++    window.dispatchEvent(leaving);
++    expect(leaving.defaultPrevented).toBe(true);
++
++    fireEvent.click(saveButton());
++
++    await waitFor(() => expect(afterSave).toHaveBeenCalledWith({ id: blockId }));
++    expect(axiosMock.history.post.filter((request) => request.url === blockUrl)).toHaveLength(2);
++
++    // The retry succeeded: the edit is saved and leaving is safe.
++    leaving = new Event('beforeunload', { cancelable: true });
++    window.dispatchEvent(leaving);
++    expect(leaving.defaultPrevented).toBe(false);
++  });
++
+   // Safari, and Firefox on macOS, leave focus in the title field when Save is
+   // clicked. Save blurs it, which commits the title, and must then save that title.
+   it('saves a title still being edited when Save is clicked', async () => {
