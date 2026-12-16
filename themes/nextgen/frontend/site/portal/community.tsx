@@ -3,14 +3,15 @@ import { getAuthenticatedUser, getLinkProps, useSiteConfig } from '@openedx/fron
 import { Hyperlink } from '@openedx/paragon';
 
 import { useNextgenCourseTabs } from '../header/courseMeta';
-import { assetUrl, enrolledCourses, useLearnerHome, type LearnerCourse } from './portalData';
+import { resolveHttpUrl } from '../httpUrl';
+import { enrolledCourses, useLearnerHome, type LearnerCourse } from './portalData';
 import { PortalShell } from './portalShell';
 
 function ForumCard({ course }: { course: LearnerCourse }) {
   const { lmsBaseUrl } = useSiteConfig();
   const { data, isPending } = useNextgenCourseTabs(course.courseRun?.courseId);
   const forum = data?.find(tab => tab.slug === 'discussion');
-  const image = assetUrl(course.course.bannerImgSrc, lmsBaseUrl);
+  const image = resolveHttpUrl(course.course.bannerImgSrc, lmsBaseUrl);
   const content = (
     <>
       {image && <span className="ngr-c-card__cover"><img src={image} alt="" loading="lazy" /></span>}

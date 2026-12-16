@@ -54,7 +54,7 @@ test -s "$NEXTGEN_STATIC_ROOT/js/i18n/en/djangojs.js"
 test -s "$NEXTGEN_STATIC_ROOT/studio/js/i18n/en/djangojs.js"
 ```
 
-Đặt `NEXTGEN_LMS_ADDRESS`, `NEXTGEN_CMS_ADDRESS`, `NEXTGEN_WEB_ADDRESS` theo các hostname HTTPS và `NEXTGEN_WEB_BIND` theo interface máy chủ. Gunicorn lắng nghe trên loopback. [Compose LMS/CMS](platform.compose.yml) · [Compose gateway HTTPS](edge.compose.yml) · [Định tuyến backend](platform.caddy)
+Đặt `NEXTGEN_LMS_ADDRESS`, `NEXTGEN_CMS_ADDRESS`, `NEXTGEN_WEB_ADDRESS` theo các hostname HTTPS và `NEXTGEN_WEB_BIND` theo interface máy chủ. Đặt `NEXTGEN_AUTHORING_ORIGIN` trùng giá trị `authoring` trong cấu hình build, gồm scheme và cổng nếu có. Ví dụ `https://learn.example.test`. Gunicorn lắng nghe trên loopback. [Compose LMS/CMS](platform.compose.yml) · [Compose gateway HTTPS](edge.compose.yml) · [Định tuyến backend](platform.caddy)
 
 ```sh
 docker compose -f deploy/nextgen/compose.yml -f deploy/nextgen/edge.compose.yml config --quiet

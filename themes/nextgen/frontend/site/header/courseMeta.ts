@@ -2,6 +2,8 @@
 import { camelCaseObject, getAuthenticatedHttpClient, useAuthenticatedUser, useSiteConfig } from '@openedx/frontend-base';
 import { useQuery } from '@tanstack/react-query';
 
+import { resolveHttpUrl } from '../httpUrl';
+
 export interface NextgenCourseTab {
   slug: string;
   title: string;
@@ -31,13 +33,15 @@ export function useNextgenCourseTabs(courseId: string | undefined) {
         { signal },
       );
       const metadata = camelCaseObject(data) as { tabs?: Array<{ tabId?: string; title?: string; url?: string }> };
-      return (metadata.tabs ?? [])
-        .map((tab) => ({
-          slug: tab.tabId === 'courseware' ? 'outline' : tab.tabId ?? '',
+      return (metadata.tabs ?? []).flatMap((tab) => {
+        const url = resolveHttpUrl(tab.url, lmsBaseUrl);
+        if (!tab.tabId || !url) return [];
+        return [{
+          slug: tab.tabId === 'courseware' ? 'outline' : tab.tabId,
           title: tab.title ?? '',
-          url: tab.url ?? '',
-        }))
-        .filter((tab) => Boolean(tab.slug && tab.url));
+          url,
+        }];
+      });
     },
   });
 }

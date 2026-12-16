@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { getAuthenticatedUser, getLinkProps, useIntl } from '@openedx/frontend-base';
+import { getAuthenticatedUser, getLinkProps, useIntl, useSiteConfig } from '@openedx/frontend-base';
 import { Hyperlink } from '@openedx/paragon';
 
+import { resolveHttpUrl } from '../httpUrl';
 import { useCertificates } from './portalData';
 import { dashboardUrl, PortalShell } from './portalShell';
 
@@ -15,6 +16,7 @@ const STATUS_VI: Record<string, string> = {
 export function NextgenAchievementsPage() {
   const user = getAuthenticatedUser();
   const intl = useIntl();
+  const { lmsBaseUrl } = useSiteConfig();
   const { data, hasError, refetch } = useCertificates();
   const certificates = data?.filter(cert => cert.is_passing);
   const name = user ? (user.name || user.username) : '';
@@ -41,17 +43,20 @@ export function NextgenAchievementsPage() {
       )}
       {certificates && certificates.length > 0 && (
         <ul className="ngr-ach__list">
-          {certificates.map((cert) => (
-            <li key={`${cert.course_id}-${cert.uuid ?? ''}`} className="ngr-ach__item is-earned">
-              <span className="ngr-ach__medal" aria-hidden="true">{cert.certificate_type.charAt(0).toUpperCase()}</span>
-              <b>{cert.course_display_name || cert.course_id}</b>
-              <span className="ngr-ach__how">{intl.formatDate(cert.created_date)}</span>
-              <span className="ngr-ach__state">{STATUS_VI[cert.status] || cert.status}</span>
-              {cert.download_url && (
-                <a className="ngr-ach__x" href={cert.download_url}>Tải chứng chỉ</a>
-              )}
-            </li>
-          ))}
+          {certificates.map((cert) => {
+            const downloadUrl = resolveHttpUrl(cert.download_url, lmsBaseUrl);
+            return (
+              <li key={`${cert.course_id}-${cert.uuid ?? ''}`} className="ngr-ach__item is-earned">
+                <span className="ngr-ach__medal" aria-hidden="true">{cert.certificate_type.charAt(0).toUpperCase()}</span>
+                <b>{cert.course_display_name || cert.course_id}</b>
+                <span className="ngr-ach__how">{intl.formatDate(cert.created_date)}</span>
+                <span className="ngr-ach__state">{STATUS_VI[cert.status] || cert.status}</span>
+                {downloadUrl && (
+                  <Hyperlink {...getLinkProps(downloadUrl)} className="ngr-ach__x">Tải chứng chỉ</Hyperlink>
+                )}
+              </li>
+            );
+          })}
         </ul>
       )}
     </PortalShell>

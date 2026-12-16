@@ -58,13 +58,3 @@ export function useCertificates() {
 export function enrolledCourses(home: { courses: LearnerCourse[] } | null) {
   return home?.courses.filter(course => course.enrollment?.isEnrolled && course.courseRun?.courseId) ?? null;
 }
-
-export function assetUrl(source: string | null, lmsBaseUrl: string) {
-  if (!source?.trim()) return null;
-  try {
-    const url = new URL(source, lmsBaseUrl);
-    return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
-  } catch {
-    return null;
-  }
-}
